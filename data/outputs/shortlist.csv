@@ -1,0 +1,137 @@
+name,source,raw_text,years_experience,education_score,keyword_score,experience_score,semantic_score,final_score,rank,tier,llm_summary
+Bhawana_Kumari (1),upload,"Bhawana Kumari  
+LinkedIn | Github | Leetcode  
+TECHNICAL SKILLS  
+Languages: Python [Advanced], Java [Intermediate-OOPs], C++ [Intermediate], JavaScript[Basic], SQL 
+Frontend: HTML, CSS, JavaScript, React.js, Tailwind CSS, Framer Motion  
+Backend: Node.js, Express.js, RESTful APIs, JWT Authentication  
+Databases: MongoDB, MySQL  
+Tools And Platforms: Git, GitHub, VS Code, Postman, Bruno, TensorFlow.js, COCO-SSD, Render, Vercel, Cloudflare 
+Pages  
+PERSONAL STATEMENT  
+I am a Software engineering student specializing in full-stack MERN development with experience building RESTful APIs, 
+secure authentication systems, and responsive user interfaces. Delivered production-simulated applications through 
+academic projects, integrating APIs and AI-based solutions to solve real-world problems. Seeking an internship to gain 
+industry exposure and contribute to impactful engineering work.  
+PROJECTS  
+Human Detector App – Real-Time AI Vision System 
+GitHub | Live Demo  
+Nov 2025 - Dec 2025  
+1. Tech Stack & Frameworks: React, TensorFlow.js, COCO-SSD, JavaScript, Tailwind CSS, Framer Motion, Vercel. 2. 
+Problem Solved: Demonstrated browser-based computer vision for surveillance, monitoring, and AI learning use cases.  
+3. Usage: Achieved smooth detection performance (~15–20 FPS) on consumer devices with responsive UI. 4. Learning 
+Outcome: Optimized real-time inference performance and gained experience in efficient state handling for AI-integrated 
+frontend systems.  
+Exam Pulse – Online Examination & Analytics Platform Oct 2025 – Ongoing GitHub | Live Demo  
+1. Tech Stack & Frameworks: React, HTML, CSS, JavaScript, Tailwind CSS, SQL (conceptual), Vercel. 2. Problem 
+Solved: Built a scalable exam simulation tool for students and academic practice environments. 3. Usage: Improved user 
+engagement through real-time timers, performance summaries, and mobile-responsive layouts. 4. Learning Outcome: 
+Strengthened frontend system design and gained experience managing time-based logic and evaluation workflows.  
+EDUCATION ENROLLMENT  
+Kalvium’s UG program in CS (Software Product Engineering) 2024 - 2028 Baddi Campus, Himachal Pradesh  
+Bachelor’s enrollment: B.E-CSE, Chitkara University , Current CGPA : 9.32  
+ACHIEVEMENTS & EXTRACURRICULARS  
+1. Hackathons & Competitions: Participated in Smart India Hackathon (SIH) 2025, Active participant in monthly 
+CampusLeet coding contests  
+2. Technical Contributions: 300+ GitHub commits in the last 5 months, 30+ merged pull requests in collaborative 
+repositories.  
+3. Problem Solving: Solved 100+ LeetCode problems with ~82% accuracy.  
+4. Certifications: Microsoft Azure AI Fundamentals – AI Overview, Fundamentals of Generative AI, 
+Fundamentals of AI Concepts, Fundamentals of Azure AI Services 
+",0.0,0.6,0.75,0.0,0.59704566,45.0,1,Weak Match,"Fallback summary: Bhawana_Kumari (1) shows approximately 0.0 years of experience with 75% keyword alignment to the JD and 60% semantic similarity. Potential gaps likely remain in role-specific depth and direct project evidence, so interview validation should focus on hands-on outcomes and architecture decisions. Hiring recommendation: Weak based on the current composite score of 45.0."
+AVINASH - Resume,upload,"AVINASH 
+Artificial Intelligence | Machine Learning | Web Development | Data Analysis 
+Trichy, Tamil Nadu | avigovindh@gmail.com | +91 8072268801 |  
+|
+ https://github.com/Avinashabilash |   LinkedIn | Portfolio | 
+ 
+PROFESSIONAL SUMMARY 
+B.Tech CSE (AI & ML) graduate with strong expertise in artificial intelligence, machine learning, and data 
+driven problem solving. Experienced in developing predictive models, data preprocessing, and 
+implementing supervised and unsupervised learning algorithms. Proficient in Python, scikit-learn, NumPy, 
+and data visualization tools. Passionate about creating intelligent systems that deliver real-world insights 
+and drive innovative AI solutions.” 
+ 
+TECHNICAL SKILLS 
+• Languages: Python, HTML, CSS ,SQL 
+• Frameworks: Django, Flask Tools: Pandas, NumPy, Excel Domain  
+• Expertise: Artificial Intelligence, Machine Learning, Deep Learning, Neural Network 
+• Data Analysis and Visualization: Pandas, NumPy, Matplotlib, Seaborn, SciPy 
+• Version Control and Other Tools: Git, GitHub, VS Code, Google Colab, Anaconda Navigator, Jupyter. 
+ 
+ 
+Professional Experience 
+ 
+Microshare Software Solutions Pvt. Ltd. |                                                                 April 2023– June 2023 
+| Web Development Intern | 
+During my internship, I developed and tested modules for an Employee Payroll Management System using 
+Django and PostgreSQL. I implemented Django views and models to optimize payroll processing, reducing 
+processing time and manual errors by 35%. My work included conducting detailed test cases and UI 
+validation, which provided me with comprehensive exposure to full-stack web development and the 
+complete software project lifecycle 
+ 
+ 
+GRASPEAR SOLUTIONS                                                                                      Jan 2025 –  Apr 2025  
+| AI Research Intern |                                                                                
+As an AI Research Intern, I worked on AI projects like motion detection systems. I implemented 
+web scraping and API integrations for data collection, successfully collecting and analyzing  
+over 10,000 data points per day from various sources and I also analyzed and modified open-
+source AI projects by studying GitHub repositories and documenting technical findings to propose 
+improvements for existing systems 
+ 
+ 
+ 
+ 
+
+PROJECTS 
+ 
+Marine Debris Detection  
+ GitHub Link                                                                    May 2023 – June 2023 
+Type: College Mini Project | Role: Machine Learning Developer 
+Tech Stack: Python, Scikit-learn, pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook 
+Description: Built a machine learning model to detect and classify marine debris using environmental data. 
+Developed a machine learning model to detect and classify marine debris using environmental data, 
+achieving 92% accuracy. This model supports environmental monitoring by automating debris identification 
+to aid cleanup efforts. 
+ 
+ 
+Food Diet Plan Analysis  
+ GitHub link                                                                        Aug 2023 – Sep 2023 
+Type: College Mini Project | Role: Machine Learning Developer 
+Tech Stack: Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, LLMs 
+Description: Developed a machine learning model to analyze dietary habits and recommend optimized 
+diet plans, leveraging nutritional data. 
+Created a machine learning model to analyze dietary habits and recommend optimized diet plans, 
+leveraging nutritional data and predictive analytics to provide personalized, data-driven diet 
+recommendations. 
+ 
+   
+RAG-Based PDF Question Answering System 
+ GitHub Link 
+Duration: Sep 2025 – Present 
+Type: Personal / College Project | Role: AI & ML Developer 
+Tech Stack: Python, PyPDF2, pdf plumber, FAISS, Sentence Transformers, Hugging Face, Jupyter 
+Notebook 
+Description: Developed a Retrieval-Augmented Generation (RAG) system to answer user queries from 
+PDF 
+ 
+Entrepreneur – Website Development & Hosting    Website link                           Dec 2024 – Jan 2025 
+Type: Freelance Projects | Role: Web Developer & Hosting Manager 
+Tech Stack: HTML, CSS, Python (Django), Hosting Management (cPanel) 
+Handled end-to-end website deployment, domain configuration, and server hosting. 
+Applied entrepreneurial skills to identify needs, deliver solutions, and manage ongoing updates. 
+ 
+ACHIEVEMENTS 
+ 
+As part of academic training, Avinash presented the paper ""Marine Debris"" at the ICNEAI-2025 conference 
+at SIMATS Engineering, and earned a Certificate of Appreciation. The paper has an ISBN of 978-81-
+984557-4- 
+ 
+EDUCATION 
+ 
+B-Tech in Computer Science Engineering (AI & ML)                                                  June 2021 –  June 2025 
+VELS Institute of Science, Technology, and Advanced Studies (VISTAS)                   | Pallavaram, Chennai | 
+ 
+HSC/SSLC                                                                                                                  June 2018– March 2020 
+RSK International School,                                                                                                | Trichy, Tamil Nadu | 
+",0.0,0.6,1.0,0.0,0.5267893,25.0,2,Weak Match,"Fallback summary: AVINASH - Resume shows approximately 0.0 years of experience with 100% keyword alignment to the JD and 53% semantic similarity. Potential gaps likely remain in role-specific depth and direct project evidence, so interview validation should focus on hands-on outcomes and architecture decisions. Hiring recommendation: Weak based on the current composite score of 25.0."
