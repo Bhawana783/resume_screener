@@ -1,0 +1,11 @@
+[server]
+headless = true
+port = 8501
+# Enable CORS so that Streamlit can accept requests from allowed origins.
+enableCORS = true
+# Keep XSRF protection enabled to protect against CSRF attacks.
+enableXsrfProtection = true
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false
