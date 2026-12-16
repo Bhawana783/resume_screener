@@ -1,212 +1,120 @@
 # Resume Screener and JD-Match Scoring Pipeline
 
-End-to-end candidate screening workflow that ingests resumes, parses PDF and DOCX files, computes semantic plus rule-based matching scores against a job description, and outputs a ranked shortlist with optional LLM summaries.
+## Overview
 
-## System Architecture
+The Resume Screener is an end-to-end application that compares candidate resumes with a job description and produces a ranked shortlist. It combines semantic similarity with rule-based experience, education, and keyword signals.
 
-1. Ingestion (`src/ingest.py`)
-2. Parsing (`src/parser.py`)
-3. Feature Processing (`src/processor.py`)
-4. Embedding and Semantic Retrieval (`src/embedder.py`, `src/rag_engine.py`)
-5. Composite Scoring (`src/scorer.py`)
-6. LLM Candidate Summaries (`src/llm_summary.py`)
-7. Responsive Dashboard (`app.py`)
+The system supports PDF and DOCX resumes and accepts a job description through pasted text or a plain text file. Recruiters can configure the number of candidates to retrieve, optionally generate AI summaries, and export the final ranking as a CSV file.
 
-## Project Structure
+## Problem It Solves
 
-```text
-resume_screener/
-├── data/
-│   ├── resumes/
-│   ├── job_descriptions/
-│   └── outputs/
-├── src/
-│   ├── __init__.py
-│   ├── ingest.py
-│   ├── parser.py
-│   ├── processor.py
-│   ├── embedder.py
-│   ├── rag_engine.py
-│   ├── scorer.py
-│   ├── llm_summary.py
-│   └── utils.py
-├── app.py
-├── requirements.txt
-└── .env.example
-```
+Manual resume screening is repetitive and difficult to perform consistently across a large candidate pool. Recruiters must repeatedly review skills, experience, education, and project alignment for every application.
 
-## Setup
+This project creates a structured and repeatable screening workflow that converts resumes and job descriptions into comparable signals, ranks candidates, and provides a concise shortlist for human review. It is intended to support recruiter decisions and does not replace human judgment or automate hiring decisions.
 
-```bash
-python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env
-```
+## How It Works
 
-Set environment variables in `.env`:
+The application uses a seven-stage pipeline:
 
-- `OPENAI_API_KEY` for LLM summaries.
-- `OPENAI_MODEL` optional model override.
-- `LINKEDIN_ACCESS_TOKEN` optional LinkedIn API token.
+1. **Provide the job description**
 
-## Run Locally
+   The recruiter pastes a job description or uploads a text file.
 
-```bash
-streamlit run app.py
-```
+2. **Add candidate resumes**
 
-Open the URL shown by Streamlit in your browser, then upload a job description and resumes from the sidebar.
+   PDF and DOCX resumes are uploaded or loaded from a configured local folder.
 
-## Production Deployment
+3. **Extract resume content**
 
-The most professional deployment path for this project is Docker-based hosting on a platform such as Render, Azure App Service, Fly.io, or a cloud VM. This keeps the Streamlit app and Python dependencies consistent between development and production.
+   The parser reads text from supported PDF and DOCX documents. Parsing failures are handled individually so that one invalid resume does not stop the complete batch.
 
-### Docker Build
+4. **Build candidate features**
 
-```bash
-docker build -t resume-screener .
-docker run --rm -p 8501:8501 --env-file .env resume-screener
-```
+   The processor identifies years of experience, education level, and matches between the job description and a fixed set of relevant skills. It also retains the resume text for semantic analysis.
 
-The container exposes port `8501`, which is the default Streamlit port.
+5. **Measure semantic similarity**
 
-### Recommended Hosting Flow
+   Resume and job-description text are converted into embeddings using the all-MiniLM-L6-v2 sentence-transformer model. FAISS performs semantic retrieval when it is available, and the system automatically falls back to cosine similarity if FAISS is unavailable.
 
-1. Create a GitHub repository for the project.
-2. Add secrets in the hosting platform, not in source control.
-3. Deploy from the repository using the Dockerfile in this project.
-4. Set the start command to `streamlit run app.py --server.address=0.0.0.0 --server.port=8501` if the platform asks for one.
-5. Confirm the app loads, then test resume upload, JD entry, and shortlist export.
+6. **Calculate the final ranking**
 
-### Best Platforms For A Resume
+   The system combines four weighted factors:
 
-1. Render: simple Docker deploy, good for showing practical cloud deployment skills.
-2. Azure App Service: best if you want to highlight enterprise/cloud familiarity.
-3. Fly.io or a cloud VM: good for showing infrastructure ownership and Docker skills.
-4. Streamlit Community Cloud: fastest demo option, but less professional than Docker-backed hosting.
+   - Semantic similarity: 45 percent
+   - JD keyword overlap: 25 percent
+   - Experience: 20 percent
+   - Education: 10 percent
 
-### What To Mention On Your Resume
+   The final scores are normalized to a range from 0 to 100. Candidates are sorted from highest to lowest score and assigned a Strong, Moderate, Weak, or Not Suitable match tier.
 
-- Deployed a Streamlit-based resume screening application with Docker.
-- Managed secure configuration through environment variables for API keys.
-- Built a fallback path for offline summaries and FAISS-free similarity search.
-- Exported ranked candidate shortlists to CSV for recruiter workflows.
+7. **Generate summaries and export results**
 
-## Azure App Service (recommended)
+   The top-N candidates can receive concise AI-generated summaries. If OpenAI is unavailable or offline summary mode is selected, the application creates a deterministic local fallback summary. The final results are displayed in the Streamlit interface and saved as a CSV shortlist.
 
-This project includes a Dockerfile and is ready to deploy to Azure App Service (Web App for Containers). Below are CLI steps to create resources, push a container to Azure Container Registry (ACR), and configure the Web App. You can also use the included GitHub Actions workflow to build + deploy automatically.
+## Application Flow
 
-Replace the placeholder names (resource group, registry name, webapp name) with your own.
+The recruiter starts the application, enters or uploads a job description, adds resumes, selects the retrieval and summary settings, and runs the pipeline. The dashboard then shows:
 
-1) Login and create resource group
+- The number of resumes processed
+- Strong-match count
+- Average and highest candidate scores
+- A score-breakdown chart
+- A ranked candidate table
+- An option to download the shortlist
 
-```bash
-az login
-az group create --name myResourceGroup --location eastus
-```
+The application also saves the latest result in the data outputs folder.
 
-2) Create an Azure Container Registry (ACR)
+## System Components
 
-```bash
-az acr create --resource-group myResourceGroup --name MyUniqueAcrName --sku Standard --admin-enabled true
-```
+- **Ingestion:** Finds uploaded and local PDF/DOCX resumes and supports an optional LinkedIn profile preview.
+- **Parsing:** Extracts text from PDF and DOCX files.
+- **Feature processing:** Calculates experience, education, and keyword features.
+- **Embedding:** Converts resume and job-description text into semantic vectors.
+- **Retrieval:** Selects the most relevant candidates using FAISS or cosine similarity.
+- **Scoring:** Applies the weighted scoring model and match-tier thresholds.
+- **Summarization:** Generates top-N OpenAI summaries or local fallback summaries.
+- **Dashboard:** Provides the Streamlit controls, metrics, chart, ranked table, and CSV download.
 
-3) Build and push the Docker image to ACR (server-side build)
+## Key Features
 
-```bash
-az acr build --registry MyUniqueAcrName --image resume-screener:latest .
-```
+- PDF and DOCX resume support
+- Pasted or uploaded job descriptions
+- Semantic and rule-based candidate scoring
+- Configurable Top-K retrieval
+- Ranked candidate shortlists
+- Optional LLM summaries
+- Offline summary fallback
+- CSV export
+- Docker deployment support
+- Azure App Service deployment support
 
-4) Create an App Service plan and a Web App for Containers
+## Configuration
 
-```bash
-az appservice plan create --name myPlan --resource-group myResourceGroup --is-linux --sku B1
-az webapp create --resource-group myResourceGroup --plan myPlan --name my-webapp-name --deployment-container-image-name MyUniqueAcrName.azurecr.io/resume-screener:latest
-```
+The application reads configuration from environment variables and an optional local environment file.
 
-5) Configure container registry credentials (if not using managed identity)
+- `OPENAI_API_KEY` enables LLM summaries.
+- `OPENAI_MODEL` optionally overrides the default OpenAI model.
+- `LINKEDIN_ACCESS_TOKEN` enables the optional LinkedIn profile preview.
 
-```bash
-acr_username=$(az acr credential show -n MyUniqueAcrName --query "username" -o tsv)
-acr_password=$(az acr credential show -n MyUniqueAcrName --query "passwords[0].value" -o tsv)
+API keys should be stored in environment variables or the hosting platform's secret manager, not committed to the repository.
 
-az webapp config container set --name my-webapp-name --resource-group myResourceGroup \
-	--docker-custom-image-name MyUniqueAcrName.azurecr.io/resume-screener:latest \
-	--docker-registry-server-url https://MyUniqueAcrName.azurecr.io \
-	--docker-registry-server-user "$acr_username" \
-	--docker-registry-server-password "$acr_password"
-```
+## Local Setup
 
-6) Set runtime environment variables (secrets) in App Settings
+1. Open a terminal in the `resume_screener` project directory.
+2. Create a Python virtual environment with `python -m venv .venv`.
+3. Activate the environment on Windows with `.venv\Scripts\Activate.ps1`.
+4. Install the dependencies with `pip install -r requirements.txt`.
+5. Create a local environment file from `.env.example` by running `copy .env.example .env`.
+6. Optionally add `OPENAI_API_KEY` and `LINKEDIN_ACCESS_TOKEN` to `.env`. OpenAI and LinkedIn are not required to run the screening pipeline; offline summaries can be used instead.
+7. Start the application with `streamlit run app.py`.
+8. Open the local URL shown in the terminal. Use the sidebar to provide a job description, add resumes, configure Top-K retrieval, and run the pipeline.
 
-```bash
-az webapp config appsettings set --resource-group myResourceGroup --name my-webapp-name --settings \
-	OPENAI_API_KEY="<your_openai_key>" \
-	OPENAI_MODEL="gpt-4o-mini" \
-	LINKEDIN_ACCESS_TOKEN=""
-```
+## Deployment
 
-7) View logs and tail them while debugging
+The project includes Docker support and is configured to serve the Streamlit application on port 8501. It can be deployed to Render, Azure App Service, Fly.io, a cloud virtual machine, or a similar container hosting platform.
 
-```bash
-az webapp log config --name my-webapp-name --resource-group myResourceGroup --docker-container-logging filesystem
-az webapp log tail --name my-webapp-name --resource-group myResourceGroup
-```
+The repository also includes GitHub Actions workflows for Docker build validation and Azure Web App deployment. Production deployments should use platform-managed secrets and persistent storage if uploaded resumes and generated shortlists must survive container restarts.
 
-GitHub Actions automation (recommended)
+## Responsible Use
 
-1. Create a service principal and store the JSON in the repository secret `AZURE_CREDENTIALS`:
-
-```bash
-az ad sp create-for-rbac --name "github-actions-acr" --role contributor --scopes /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/myResourceGroup --sdk-auth
-# Copy the output JSON into GitHub secret AZURE_CREDENTIALS
-```
-
-2. Create two additional repository secrets: `ACR_NAME` (e.g. MyUniqueAcrName) and `WEBAPP_NAME` (e.g. my-webapp-name).
-
-3. Add the provided GitHub Actions workflow `.github/workflows/azure-deploy.yml` to your repo (created below). On push to `main` it will build the image into ACR and deploy the latest image to your Web App.
-
-Security notes
-
-- Never store credentials in the repository; use GitHub Secrets or Azure Key Vault.
-- Use managed identities where possible for production deployments.
-
-## Usage Flow
-
-1. Upload or paste a job description.
-2. Upload resume files (`.pdf`, `.docx`) or point to a local resume folder.
-3. Set Top-K retrieval count.
-4. Optional: enable LLM summaries for the top N candidates.
-5. Run pipeline and export ranked shortlist CSV.
-
-## Scoring Formula
-
-Final score uses weighted normalized factors:
-
-- Semantic similarity: 0.45
-- Keyword overlap: 0.25
-- Experience score: 0.20
-- Education score: 0.10
-
-For a candidate feature vector $x=[s,k,e,d]$ and weights $w=[0.45,0.25,0.20,0.10]$:
-
-$$
-	ext{final\_score}=100\times(\text{normalize}(x)\cdot w)
-$$
-
-## Real-World Readiness Notes
-
-- Handles parse failures without crashing the full batch.
-- Uses FAISS when available and falls back to cosine similarity search when FAISS is unavailable.
-- Stores generated shortlist in `data/outputs/shortlist.csv`.
-- LLM summary generation is intentionally top-N bounded to control cost and latency.
-- LinkedIn endpoint support depends on token scope and partner permissions.
-
-## 4-Week Delivery Mapping
-
-- Week 1: Ingestion and parser completed.
-- Week 2: Embedding plus retrieval completed.
-- Week 3: Composite scoring plus LLM summaries completed.
-- Week 4: Responsive Streamlit dashboard and CSV export completed.
+The Resume Screener is a decision-support tool. Scores and summaries are based on extracted text and heuristic features and should not be used as the sole basis for hiring or rejection decisions. Recruiters should review candidate evidence, understand model limitations, and apply fair and consistent human review.
